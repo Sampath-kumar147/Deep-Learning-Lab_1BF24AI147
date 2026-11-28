@@ -1,7 +1,7 @@
 import numpy as np
 import torch
 from torch.utils.data import DataLoader,TensorDataset
-from lab01.fashion_experiments import (MLP,OPTIMIZERS,balanced_subsample,
+from lab1.fashion_experiments import (MLP,OPTIMIZERS,balanced_subsample,
     evaluate,make_optimizer,seed_everything,stratified_indices,train_model)
 
 def test_balanced_disjoint_split():

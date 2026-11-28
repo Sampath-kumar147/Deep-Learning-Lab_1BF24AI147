@@ -16,7 +16,7 @@ These are automatically generated images from an actual run of the scripts in th
 
 Selection used lowest validation loss. The plain MLP reached 71.67% validation accuracy versus 74.67% for the residual MLP on this quick run. The unregularized small-data model had training accuracy 70.0% and validation accuracy 60.33%, a 9.67 percentage-point gap. Early stopping was included but did not stop early within the seven-epoch quick run.
 
-**Important:** These results are from the quick setting, so they are useful as an initial demonstration, not a conclusive full training study. Run **Actions → Generate Lab 1 result graphs → Run workflow → full** to rerun the longer experiments and replace the files with full-mode measurements.
+**Important:** These results are from the quick setting, so they are useful as an initial demonstration, not a conclusive full training study. Run `python -m lab1.run --mode full` from the repository root for the longer experiment.
 
 ## Gradient descent
 

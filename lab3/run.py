@@ -331,7 +331,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--mode",choices=["quick","full"],default="quick")
     p.add_argument("--epochs",type=int)
-    p.add_argument("--data",default="data")
+    p.add_argument("--data",default=str(Path(__file__).resolve().parent / "data"))
     p.add_argument("--device",choices=["auto","cpu","cuda","mps"],default="auto")
     p.add_argument("--smoke",action="store_true")
     args=p.parse_args()

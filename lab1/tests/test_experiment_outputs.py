@@ -1,7 +1,7 @@
 from pathlib import Path
 import torch
 from torch.utils.data import DataLoader,TensorDataset
-from lab01 import fashion_experiments as exp
+from lab1 import fashion_experiments as exp
 
 def test_experiment_pipeline_creates_outputs(tmp_path,monkeypatch):
     g=torch.Generator().manual_seed(42)

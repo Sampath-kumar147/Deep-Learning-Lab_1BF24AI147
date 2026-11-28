@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from lab01.gradient_descent import gradient_descent,make_regression_data
+from lab1.gradient_descent import gradient_descent,make_regression_data
 
 def test_all_methods_reduce_loss():
     x,y=make_regression_data(n=120)

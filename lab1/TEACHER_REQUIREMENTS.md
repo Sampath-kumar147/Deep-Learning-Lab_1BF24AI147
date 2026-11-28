@@ -4,8 +4,8 @@
 
 | Teacher requirement | File / output |
 | --- | --- |
-| Batch, stochastic and mini-batch GD | `lab01/gradient_descent.py`, `gradient_descent.png` |
-| MLP on a Fashion-MNIST subset | `MLP`, `build_loaders` in `lab01/fashion_experiments.py` |
+| Batch, stochastic and mini-batch GD | `lab1/gradient_descent.py`, `gradient_descent.png` |
+| MLP on a Fashion-MNIST subset | `MLP`, `build_loaders` in `lab1/fashion_experiments.py` |
 | Momentum and adaptive optimizers | `make_optimizer`, optimizer trials |
 | Constant vs scheduled learning rate | StepLR and constant comparison, `learning_rate_schedules.png` |
 | Investigate overfitting | Small-data baseline, training vs validation loss plot |
@@ -26,4 +26,4 @@
 - [x] Copy measured quick-run observations into the lab record
 - [x] Project source pushed to GitHub
 
-Later continuous-evaluation programs can be placed in the same repository as `lab02/`, `lab03/`, etc.
+Later continuous-evaluation programs can be placed in the same repository as `lab2/`, `lab3/`, etc.
