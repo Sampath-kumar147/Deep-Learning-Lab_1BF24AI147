@@ -1,0 +1,88 @@
+{
+  "mode": "quick",
+  "seed": 42,
+  "device": "cpu",
+  "train_size": 2000,
+  "validation_size": 500,
+  "test_size": 500,
+  "epochs": 3,
+  "models": [
+    {
+      "model": "plain",
+      "best_epoch": 3,
+      "val_loss": 2.044299512863159,
+      "val_accuracy": 0.216,
+      "test_loss": 2.032102096557617,
+      "test_accuracy": 0.228,
+      "total_params": 186250,
+      "trainable_params": 186250,
+      "seconds": 18.38600769499999
+    },
+    {
+      "model": "residual",
+      "best_epoch": 3,
+      "val_loss": 1.9865330457687378,
+      "val_accuracy": 0.26,
+      "test_loss": 1.9710977897644042,
+      "test_accuracy": 0.252,
+      "total_params": 186250,
+      "trainable_params": 186250,
+      "seconds": 19.023970167000016
+    },
+    {
+      "model": "residual_aug",
+      "best_epoch": 3,
+      "val_loss": 2.0328063163757326,
+      "val_accuracy": 0.218,
+      "test_loss": 2.040064832687378,
+      "test_accuracy": 0.242,
+      "total_params": 186250,
+      "trainable_params": 186250,
+      "seconds": 19.225781217999952
+    },
+    {
+      "model": "residual_bn",
+      "best_epoch": 3,
+      "val_loss": 1.6383564434051514,
+      "val_accuracy": 0.39,
+      "test_loss": 1.5430749368667602,
+      "test_accuracy": 0.412,
+      "total_params": 186666,
+      "trainable_params": 186666,
+      "seconds": 22.74271795300001
+    },
+    {
+      "model": "residual_aug_bn",
+      "best_epoch": 3,
+      "val_loss": 1.8686404581069946,
+      "val_accuracy": 0.328,
+      "test_loss": 1.8267468757629395,
+      "test_accuracy": 0.328,
+      "total_params": 186666,
+      "trainable_params": 186666,
+      "seconds": 23.628787773
+    },
+    {
+      "model": "frozen",
+      "best_epoch": 3,
+      "val_loss": 0.793754430770874,
+      "val_accuracy": 0.73,
+      "test_loss": 0.8386478586196899,
+      "test_accuracy": 0.706,
+      "total_params": 1528106,
+      "trainable_params": 601098,
+      "seconds": 6.683442778000085
+    },
+    {
+      "model": "partial",
+      "best_epoch": 3,
+      "val_loss": 0.8639777975082398,
+      "val_accuracy": 0.696,
+      "test_loss": 0.818418384552002,
+      "test_accuracy": 0.73,
+      "total_params": 1528106,
+      "trainable_params": 1245738,
+      "seconds": 10.793480513000077
+    }
+  ]
+}
