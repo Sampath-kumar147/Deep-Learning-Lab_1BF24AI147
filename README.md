@@ -87,3 +87,12 @@ The NumPy regression example has been run locally with seed 42 and 60 epochs:
 The GitHub Actions quick run completed using actual Fashion-MNIST images. Results are summarized in [RESULTS.md](RESULTS.md), and all measured graphs are available in [outputs/](outputs/). The longer full-mode experiment has not been run yet.
 
 See [RESULTS.md](RESULTS.md) for the graph gallery, [LAB_RECORD.md](LAB_RECORD.md) for the lab write-up, and [TEACHER_REQUIREMENTS.md](TEACHER_REQUIREMENTS.md) for the requirement checklist. Add later continuous-evaluation programs in `lab02/`, `lab03/`, etc.
+
+
+## Continuous evaluation programs
+
+- [Program 1 — Gradient descent and MLPs](LAB_RECORD.md) · [Results](RESULTS.md)
+- [Program 2 — Hugging Face, NumPy convolution and CIFAR-10 CNN](lab02/README.md)
+- [Program 3 — Residual CNNs, transfer learning and Grad-CAM](lab03/README.md)
+
+Programs 2 and 3 have separate requirements and automated result-generation workflows. See their respective README files for run commands and measured result galleries.
