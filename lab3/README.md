@@ -25,6 +25,23 @@ python -m lab3.run --mode full
 Quick mode uses 2,000 training, 500 validation and 500 test images from CIFAR-10, with three epochs per model. The best validation-loss checkpoint is evaluated on the test set.
 
 ## Results
-The initial training run was not yet confirmed at the time of organizing the repository. Run the program to generate the results.
 
-[Output folder](outputs/) contains the comparison plots, feature maps, Grad-CAM images and metric tables after training.
+Quick run: 500 held-out test images, three epochs per model.
+
+| Model | Test accuracy |
+|---|---:|
+| Plain CNN | 22.8% |
+| Residual CNN | 25.2% |
+| Residual + augmentation | 24.2% |
+| Residual + batch normalization | 41.2% |
+| Residual + augmentation + batch normalization | 32.8% |
+| Frozen MobileNetV3 | 70.6% |
+| Partially fine-tuned MobileNetV3 | 73.0% |
+
+![Plain vs residual](outputs/plain_vs_residual.png)
+![Augmentation and batch normalization](outputs/augmentation_batchnorm.png)
+![Transfer learning](outputs/transfer_learning.png)
+![Feature maps](outputs/feature_maps_partial.png)
+![Grad-CAM](outputs/gradcam_partial.png)
+
+[All output files](outputs/) | [Metrics](outputs/metrics.json) | [Comparison](outputs/comparison.csv)
