@@ -173,12 +173,12 @@ def main(args):
         vl,va,_,_=evaluate(model,x,lengths,y,val)
         history.append([e,tl,ta,vl,va])
         if vl<best_loss:
-            best_loss=vl; best={k:v.copy() for k,v in model.p.items()}
+            best_loss=vl; best_epoch=e; best={k:v.copy() for k,v in model.p.items()}
         print(f"Epoch {e}: train {ta:.3f}, val {va:.3f}",flush=True)
     model.p=best
     loss,acc,actual,pred=evaluate(model,x,lengths,y,test)
     write_csv("history.csv",["epoch","train_loss","train_accuracy","val_loss","val_accuracy"],history)
-    write_csv("metrics.csv",["test_loss","test_accuracy","train_size","val_size","test_size"],[[loss,acc,len(train),len(val),len(test)]])
+    write_csv("metrics.csv",["test_loss","test_accuracy","train_size","val_size","test_size","best_epoch"],[[loss,acc,len(train),len(val),len(test),best_epoch]])
     write_csv("speaker_split.csv",["split","speakers"],[[name,";".join(sorted(set(speakers[idx]))) ] for name,idx in [("train",train),("validation",val),("test",test)]])
     h=np.array(history)
     fig,axes=plt.subplots(1,2,figsize=(9,4))
@@ -198,6 +198,7 @@ def main(args):
     fig.tight_layout(); fig.savefig(OUT/"hidden_states.png"); plt.close(fig)
     cm=np.zeros((10,10),int)
     np.add.at(cm,(actual,pred),1)
+    np.savetxt(OUT/'confusion_matrix.csv',cm,fmt='%d',delimiter=',')
     fig,ax=plt.subplots(figsize=(6,5))
     ax.imshow(cm,cmap="Blues")
     ax.set(xticks=range(10),yticks=range(10),xlabel="Predicted digit",ylabel="Actual digit")

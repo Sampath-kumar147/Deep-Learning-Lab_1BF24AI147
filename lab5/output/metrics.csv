@@ -1,0 +1,2 @@
+test_loss,test_accuracy,train_size,val_size,test_size,best_epoch
+1.716879001169337,0.408,2000,500,500,8

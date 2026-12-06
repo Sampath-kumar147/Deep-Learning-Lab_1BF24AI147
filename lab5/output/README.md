@@ -1,10 +1,16 @@
 # Lab 5 output
 
-The local NumPy test of the RNN/BPTT implementation checked all 42 parameters by finite differences. Maximum relative error: 8.05e-10 (threshold 1e-4). Padding invariance also passed.
+Measured on the supplied Free Spoken Digit Dataset ZIP: 3,000 recordings, 13 MFCCs, 48 hidden units, 20 epochs, seed 42. Train/validation/test speakers are disjoint (2,000/500/500 examples). Best validation-loss checkpoint: epoch 8. Test accuracy: **40.8%**, loss 1.7169. Final training accuracy 88.85%; unseen-speaker generalization remains difficult.
 
-![Gradient check](gradient_check.svg)
-![Synthetic hidden-state evolution](hidden_states_smoke.svg)
+![Training curves](training.svg)
+![Confusion matrix](confusion_matrix.svg)
+![Real spoken-digit hidden states](hidden_states.svg)
 
-[Gradient measurements](gradient_check.csv) | [Hidden-state values](hidden_states_smoke.csv)
+[Metrics](metrics.csv) | [History](history.csv) | [Speaker split](speaker_split.csv) | [Confusion data](confusion_matrix.csv)
 
-The hidden-state figure uses the synthetic gradient-check input, not speech. Spoken-digit classification is still unmeasured because the recording dataset could not be downloaded. Run `python -m lab5.code.prepare_mfcc` then `python -m lab5.code.run` from the repository root after installing dependencies.
+## Numerical BPTT verification
+
+All 42 parameters passed finite differences; maximum relative error 8.05e-10. The prior synthetic gradient-check visualization is separate from the spoken-digit results above.
+
+![Gradient verification](gradient_check.svg)
+[Gradient check data](gradient_check.csv)

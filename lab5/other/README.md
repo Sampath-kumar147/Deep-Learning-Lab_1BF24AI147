@@ -10,7 +10,7 @@ From the repository root:
 ```bash
 python -m pip install -r lab5/other/requirements.txt
 python -m lab5.code.run --smoke
-python -m lab5.code.prepare_mfcc
+python -m lab5.code.prepare_mfcc --archive /path/to/free-spoken-digit-dataset-master.zip
 python -m lab5.code.run
 ```
 
@@ -22,4 +22,4 @@ h(t) = tanh(x(t)Wx + h(t-1)Wh + bh). The final valid hidden state predicts one o
 Training, validation and test use different speakers; normalization uses only training frames. The checkpoint with lowest validation loss is used for the test set.
 
 ## Output
-Numerical gradient errors, loss/accuracy curves, hidden-state and MFCC heatmaps, speaker split, test accuracy and confusion matrix are saved in output/. Actual results require execution.
+Numerical gradient errors, loss/accuracy curves, hidden-state and MFCC heatmaps, speaker split, test accuracy and confusion matrix are saved in output/. [Measured spoken-digit results](../output/README.md).

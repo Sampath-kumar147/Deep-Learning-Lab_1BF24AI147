@@ -1,0 +1,4 @@
+split,speakers
+train,george;jackson;lucas;nicolas
+validation,theo
+test,yweweler

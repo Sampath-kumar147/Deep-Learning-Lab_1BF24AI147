@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 URL = "https://github.com/Jakobovski/free-spoken-digit-dataset/archive/refs/heads/master.zip"
 
 
-def prepare(output):
+def prepare(output, archive=None):
     output.parent.mkdir(parents=True, exist_ok=True)
-    archive = output.parent / "fsdd.zip"
+    archive = Path(archive) if archive is not None else output.parent / "fsdd.zip"
     if not archive.exists():
         urllib.request.urlretrieve(URL, archive)
     sequences, labels, speakers = [], [], []
@@ -41,4 +41,6 @@ def prepare(output):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--output", type=Path, default=ROOT/"other"/"data"/"mfcc.npz")
-    prepare(p.parse_args().output)
+    p.add_argument("--archive", type=Path)
+    args = p.parse_args()
+    prepare(args.output, args.archive)
