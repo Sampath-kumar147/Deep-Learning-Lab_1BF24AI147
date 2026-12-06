@@ -116,17 +116,35 @@ def main(args):
     smoke()
     if args.smoke:
         return
-    from datasets import load_dataset
     from sklearn.metrics import f1_score, confusion_matrix
-    data = load_dataset("fancyzhx/ag_news", cache_dir=str(ROOT/"other"/"data"))
-    if args.full:
-        train_size, val_size, test_size, epochs = 108000, 12000, 7600, 10
+    if args.train_file and args.test_file:
+        import pandas as pd
+        from sklearn.model_selection import train_test_split
+        train_df = pd.read_parquet(args.train_file)
+        test_df = pd.read_parquet(args.test_file)
+        labels = train_df["label"].to_numpy()
+        test_labels = test_df["label"].to_numpy()
+        ids, val_ids = train_test_split(np.arange(len(train_df)), test_size=1000,
+                                        random_state=SEED, stratify=labels)
+        ids, _ = train_test_split(ids, train_size=6000, random_state=SEED,
+                                  stratify=labels[ids])
+        test_ids, _ = train_test_split(np.arange(len(test_df)), train_size=2000,
+                                       random_state=SEED, stratify=test_labels)
+        train = train_df.iloc[ids].to_dict("list")
+        val = train_df.iloc[val_ids].to_dict("list")
+        test = test_df.iloc[test_ids].to_dict("list")
+        epochs = 3
     else:
-        train_size, val_size, test_size, epochs = 12000, 2000, 2000, 5
-    split = data["train"].train_test_split(test_size=val_size, seed=SEED, stratify_by_column="label")
-    train = split["train"].shuffle(seed=SEED).select(range(train_size))
-    val = split["test"]
-    test = data["test"].shuffle(seed=SEED).select(range(test_size))
+        from datasets import load_dataset
+        data = load_dataset("fancyzhx/ag_news", cache_dir=str(ROOT/"other"/"data"))
+        if args.full:
+            train_size, val_size, test_size, epochs = 108000, 12000, 7600, 10
+        else:
+            train_size, val_size, test_size, epochs = 12000, 2000, 2000, 5
+        split = data["train"].train_test_split(test_size=val_size, seed=SEED, stratify_by_column="label")
+        train = split["train"].shuffle(seed=SEED).select(range(train_size))
+        val = split["test"]
+        test = data["test"].shuffle(seed=SEED).select(range(test_size))
     vocab = vocabulary(train["text"])
     device = torch.device("cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu")
     rows, history = [], []
@@ -186,4 +204,9 @@ if __name__ == "__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--full",action="store_true")
     p.add_argument("--smoke",action="store_true")
-    main(p.parse_args())
+    p.add_argument("--train-file", type=Path)
+    p.add_argument("--test-file", type=Path)
+    args = p.parse_args()
+    if bool(args.train_file) != bool(args.test_file):
+        p.error("Supply both train and test files")
+    main(args)

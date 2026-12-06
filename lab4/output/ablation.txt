@@ -1,0 +1,2 @@
+Gated minus ungated test accuracy: +2.40 percentage points
+Gating adds 46,224 parameters. This is one short run, not a parameter-matched or multi-seed study.
