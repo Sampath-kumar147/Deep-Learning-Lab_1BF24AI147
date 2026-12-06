@@ -234,13 +234,29 @@ def text_data(data,vocab):
 
 
 def sentiment_experiments(args,device):
-    from datasets import load_dataset
-    data=load_dataset("stanfordnlp/imdb",cache_dir=str(ROOT/"other"/"data"))
-    ntr,nval,nte,epochs=(20000,5000,25000,8) if args.full else (4000,1000,1000,4)
-    split=data["train"].train_test_split(test_size=nval,stratify_by_column="label",seed=SEED)
-    train=split["train"].shuffle(seed=SEED).select(range(ntr))
-    val=split["test"]
-    test=data["test"].shuffle(seed=SEED).select(range(nte))
+    if args.train_file and args.test_file:
+        import pandas as pd
+        from sklearn.model_selection import train_test_split
+        a=pd.read_parquet(args.train_file)
+        b=pd.read_parquet(args.test_file)
+        ntr,nval,nte,epochs=(20000,5000,25000,8) if args.full else (2000,500,1000,3)
+        ids,vi=train_test_split(np.arange(len(a)),test_size=nval,stratify=a["label"],random_state=SEED)
+        if len(ids)>ntr:
+            ids,_=train_test_split(ids,train_size=ntr,stratify=a["label"].to_numpy()[ids],random_state=SEED)
+        ti=np.arange(len(b))
+        if len(ti)>nte:
+            ti,_=train_test_split(ti,train_size=nte,stratify=b["label"],random_state=SEED)
+        train=a.iloc[ids].to_dict("list")
+        val=a.iloc[vi].to_dict("list")
+        test=b.iloc[ti].to_dict("list")
+    else:
+        from datasets import load_dataset
+        data=load_dataset("stanfordnlp/imdb",cache_dir=str(ROOT/"other"/"data"))
+        ntr,nval,nte,epochs=(20000,5000,25000,8) if args.full else (4000,1000,1000,4)
+        split=data["train"].train_test_split(test_size=nval,stratify_by_column="label",seed=SEED)
+        train=split["train"].shuffle(seed=SEED).select(range(ntr))
+        val=split["test"]
+        test=data["test"].shuffle(seed=SEED).select(range(nte))
     counts=Counter(w for s in train["text"] for w in tokenize(s))
     vocab={w:i+2 for i,(w,_) in enumerate(counts.most_common(15000))}
     ds=[text_data(s,vocab) for s in (train,val,test)]
@@ -291,9 +307,13 @@ if __name__=="__main__":
     p.add_argument("--part",choices=["all","memory","sentiment"],default="all")
     p.add_argument("--full",action="store_true")
     p.add_argument("--smoke",action="store_true")
+    p.add_argument("--train-file", type=Path)
+    p.add_argument("--test-file", type=Path)
     args=p.parse_args()
+    if bool(args.train_file)!=bool(args.test_file):
+        p.error("Supply both train and test files")
     OUT.mkdir(exist_ok=True)
-    torch.set_num_threads(min(4,torch.get_num_threads()))
+    torch.set_num_threads(min(2 if args.train_file else 4,torch.get_num_threads()))
     smoke()
     gradient_stress()
     if not args.smoke:

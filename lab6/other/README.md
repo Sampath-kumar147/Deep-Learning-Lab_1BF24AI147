@@ -28,3 +28,7 @@ Each experiment uses the lowest validation-loss checkpoint for held-out testing.
 
 ## Output
 Memory accuracy, hidden-state gradient plots, clipping comparisons, sentiment accuracy, parameter counts, training time and loss history are written to output/. Run the experiments to obtain actual measurements.
+
+## Measured local IMDb run
+
+Use `python -m lab6.code.run --part sentiment --train-file /path/to/train.parquet --test-file /path/to/test.parquet`. The local short-run option uses 2,000/500/1,000 reviews and three epochs per model. The unlabeled split is not used. [See measured output](../output/README.md).
