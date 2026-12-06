@@ -1,0 +1,4 @@
+model,output_shape,max_padding_difference,padding_gradient
+mean,"(2, 4)",0.0,0.0
+cnn,"(2, 4)",0.0,0.0
+gated,"(2, 4)",0.0,0.0
