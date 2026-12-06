@@ -15,8 +15,8 @@ from torch import nn
 from torch.nn.utils.rnn import pack_padded_sequence
 from torch.utils.data import DataLoader, TensorDataset
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "outputs"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "output"
 SEED = 42
 KINDS = {"SimpleRNN": nn.RNN, "LSTM": nn.LSTM, "GRU": nn.GRU}
 
@@ -235,7 +235,7 @@ def text_data(data,vocab):
 
 def sentiment_experiments(args,device):
     from datasets import load_dataset
-    data=load_dataset("stanfordnlp/imdb",cache_dir=str(ROOT/"data"))
+    data=load_dataset("stanfordnlp/imdb",cache_dir=str(ROOT/"other"/"data"))
     ntr,nval,nte,epochs=(20000,5000,25000,8) if args.full else (4000,1000,1000,4)
     split=data["train"].train_test_split(test_size=nval,stratify_by_column="label",seed=SEED)
     train=split["train"].shuffle(seed=SEED).select(range(ntr))

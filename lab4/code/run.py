@@ -14,8 +14,8 @@ import torch
 from torch import nn
 from torch.utils.data import DataLoader, TensorDataset
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "outputs"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "output"
 SEED = 42
 NAMES = ["World", "Sports", "Business", "Sci/Tech"]
 
@@ -96,6 +96,7 @@ def epoch(model, batches, device, opt=None):
 def smoke():
     torch.manual_seed(SEED)
     x = torch.tensor([[2, 3, 0, 0], [4, 0, 0, 0]])
+    rows = []
     for kind in ("mean", "cnn", "gated"):
         model = TextModel(8, kind)
         y = model(x)
@@ -103,18 +104,21 @@ def smoke():
         torch.testing.assert_close(y, model(nn.functional.pad(x, (0, 3))), atol=1e-6, rtol=1e-5)
         y.sum().backward()
         assert model.embedding.weight.grad[0].abs().sum() == 0
+        rows.append([kind, str(tuple(y.shape)), float((y-model(nn.functional.pad(x, (0, 3)))).abs().max().detach()), float(model.embedding.weight.grad[0].abs().sum())])
+    with (OUT/"smoke_checks.csv").open("w", newline="") as f:
+        w=csv.writer(f); w.writerow(["model","output_shape","max_padding_difference","padding_gradient"]); w.writerows(rows)
     print("Shape, padding and gradient checks passed.")
 
 
 def main(args):
-    from datasets import load_dataset
-    from sklearn.metrics import f1_score, confusion_matrix
     OUT.mkdir(exist_ok=True)
     torch.set_num_threads(min(4, torch.get_num_threads()))
     smoke()
     if args.smoke:
         return
-    data = load_dataset("fancyzhx/ag_news", cache_dir=str(ROOT/"data"))
+    from datasets import load_dataset
+    from sklearn.metrics import f1_score, confusion_matrix
+    data = load_dataset("fancyzhx/ag_news", cache_dir=str(ROOT/"other"/"data"))
     if args.full:
         train_size, val_size, test_size, epochs = 108000, 12000, 7600, 10
     else:

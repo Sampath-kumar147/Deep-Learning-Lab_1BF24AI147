@@ -14,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.metrics import confusion_matrix, classification_report
 
-OUT = Path(__file__).resolve().parent / "outputs"
+OUT = Path(__file__).resolve().parent.parent / "output"
 SEED = 42
 CLASSES = ["airplane","automobile","bird","cat","deer","dog","frog","horse","ship","truck"]
 MEAN, STD = (0.485,0.456,0.406), (0.229,0.224,0.225)
@@ -331,7 +331,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--mode",choices=["quick","full"],default="quick")
     p.add_argument("--epochs",type=int)
-    p.add_argument("--data",default=str(Path(__file__).resolve().parent / "data"))
+    p.add_argument("--data",default=str(Path(__file__).resolve().parent.parent / "other" / "data"))
     p.add_argument("--device",choices=["auto","cpu","cuda","mps"],default="auto")
     p.add_argument("--smoke",action="store_true")
     args=p.parse_args()

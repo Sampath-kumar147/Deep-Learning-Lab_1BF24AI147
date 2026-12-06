@@ -7,8 +7,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "outputs"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "output"
 SEED = 42
 
 
@@ -135,7 +135,7 @@ def main(args):
     if args.smoke:
         return
     if not args.mfcc.exists():
-        from lab5.prepare_mfcc import prepare
+        from lab5.code.prepare_mfcc import prepare
         prepare(args.mfcc)
     with np.load(args.mfcc,allow_pickle=False) as data:
         x=data["X"].astype(np.float64)
@@ -211,7 +211,7 @@ def main(args):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--smoke",action="store_true")
-    p.add_argument("--mfcc",type=Path,default=ROOT/"data"/"mfcc.npz")
+    p.add_argument("--mfcc",type=Path,default=ROOT/"other"/"data"/"mfcc.npz")
     p.add_argument("--epochs",type=int,default=20)
     args=p.parse_args()
     if args.epochs<1:

@@ -7,7 +7,7 @@ from pathlib import Path
 import librosa
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 URL = "https://github.com/Jakobovski/free-spoken-digit-dataset/archive/refs/heads/master.zip"
 
 
@@ -40,5 +40,5 @@ def prepare(output):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--output", type=Path, default=ROOT/"data"/"mfcc.npz")
+    p.add_argument("--output", type=Path, default=ROOT/"other"/"data"/"mfcc.npz")
     prepare(p.parse_args().output)

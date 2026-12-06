@@ -59,4 +59,4 @@ def run_demo(output_dir, epochs=60, seed=42):
     return results
 
 if __name__=="__main__":
-    run_demo("outputs")
+    run_demo(Path(__file__).resolve().parent.parent / "output")

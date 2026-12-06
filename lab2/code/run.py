@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import numpy as np
 
-OUT = Path(__file__).resolve().parent / "outputs"
+OUT = Path(__file__).resolve().parent.parent / "output"
 DATASET = "uoft-cs/cifar10"
 MODEL = "google/vit-base-patch16-224"
 
