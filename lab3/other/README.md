@@ -9,10 +9,10 @@ Compare plain and residual CNNs. Study augmentation and batch normalization. Com
 From the repository root:
 
 ```bash
-python -m pip install -r lab3/requirements.txt
-python -m lab3.run --smoke
-python -m lab3.run --mode quick
-python -m lab3.run --mode full
+python -m pip install -r lab3/other/requirements.txt
+python -m lab3.code.run --smoke
+python -m lab3.code.run --mode quick
+python -m lab3.code.run --mode full
 ```
 
 ## Experiments
@@ -38,10 +38,10 @@ Quick run: 500 held-out test images, three epochs per model.
 | Frozen MobileNetV3 | 70.6% |
 | Partially fine-tuned MobileNetV3 | 73.0% |
 
-![Plain vs residual](outputs/plain_vs_residual.png)
-![Augmentation and batch normalization](outputs/augmentation_batchnorm.png)
-![Transfer learning](outputs/transfer_learning.png)
-![Feature maps](outputs/feature_maps_partial.png)
-![Grad-CAM](outputs/gradcam_partial.png)
+![Plain vs residual](../output/plain_vs_residual.png)
+![Augmentation and batch normalization](../output/augmentation_batchnorm.png)
+![Transfer learning](../output/transfer_learning.png)
+![Feature maps](../output/feature_maps_partial.png)
+![Grad-CAM](../output/gradcam_partial.png)
 
-[All output files](outputs/) | [Metrics](outputs/metrics.json) | [Comparison](outputs/comparison.csv)
+[All output files](../output/) | [Metrics](../output/metrics.json) | [Comparison](../output/comparison.csv)

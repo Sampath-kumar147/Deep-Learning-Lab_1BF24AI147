@@ -8,11 +8,11 @@ Compare recurrent architectures on a memory task, investigate gradients and clip
 ## Run
 From the repository root:
 ```bash
-python -m pip install -r lab6/requirements.txt
-python -m lab6.run --smoke
-python -m lab6.run --part memory
-python -m lab6.run --part sentiment
-python -m lab6.run --full
+python -m pip install -r lab6/other/requirements.txt
+python -m lab6.code.run --smoke
+python -m lab6.code.run --part memory
+python -m lab6.code.run --part sentiment
+python -m lab6.code.run --full
 ```
 
 ## Memory task
@@ -27,4 +27,4 @@ Use [IMDb reviews](https://huggingface.co/datasets/stanfordnlp/imdb). Compare si
 Each experiment uses the lowest validation-loss checkpoint for held-out testing. Training times are measured on CPU and include validation but exclude data preparation. Widths are matched, not parameter counts.
 
 ## Output
-Memory accuracy, hidden-state gradient plots, clipping comparisons, sentiment accuracy, parameter counts, training time and loss history are written to outputs/. Run the experiments to obtain actual measurements.
+Memory accuracy, hidden-state gradient plots, clipping comparisons, sentiment accuracy, parameter counts, training time and loss history are written to output/. Run the experiments to obtain actual measurements.

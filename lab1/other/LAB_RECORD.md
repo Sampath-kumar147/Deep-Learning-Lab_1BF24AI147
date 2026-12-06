@@ -56,7 +56,7 @@ The small-data baseline reached 70.0% training accuracy and 60.33% validation ac
 
 These are short-run observations only, not a claim that a particular optimizer or regularization strategy is always best. More epochs are needed to judge how regularization and early stopping affect overfitting.
 
-**Result figures:** See [RESULTS.md](RESULTS.md) for all 12 measured PNG graphs, and [outputs/](outputs/) for the CSV result tables.
+**Result figures:** See [RESULTS.md](RESULTS.md) for all 12 measured PNG graphs, and [output/](../output/) for the CSV result tables.
 
 ## Discussion prompts
 

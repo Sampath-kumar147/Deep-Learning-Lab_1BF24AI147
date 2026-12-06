@@ -9,11 +9,11 @@ Compare batch, stochastic and mini-batch gradient descent. Use Fashion-MNIST to 
 From the repository root:
 
 ```bash
-python -m pip install -r lab1/requirements.txt
-python -m lab1.run --group gd
-python -m lab1.run --mode quick
-python -m lab1.run --mode full
-python -m pytest -c lab1/pytest.ini lab1/tests
+python -m pip install -r lab1/other/requirements.txt
+python -m lab1.code.run --group gd
+python -m lab1.code.run --mode quick
+python -m lab1.code.run --mode full
+python -m pytest -c lab1/other/pytest.ini lab1/code/tests
 ```
 
 ## Observations
@@ -27,9 +27,9 @@ The residual MLP achieved 70.6% test accuracy in the quick Fashion-MNIST experim
 
 ## Output
 
-![Gradient descent](outputs/gradient_descent.png)
-![Optimizer comparison](outputs/optimizer_validation_accuracy.png)
-![Regularization](outputs/regularization_validation_loss.png)
-![Plain vs residual MLP](outputs/architecture_validation_accuracy.png)
+![Gradient descent](../output/gradient_descent.png)
+![Optimizer comparison](../output/optimizer_validation_accuracy.png)
+![Regularization](../output/regularization_validation_loss.png)
+![Plain vs residual MLP](../output/architecture_validation_accuracy.png)
 
 [All graphs and results](RESULTS.md) | [Lab record](LAB_RECORD.md)
